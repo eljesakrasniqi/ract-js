@@ -1,32 +1,34 @@
-import React from 'react'
+import React, { useState } from "react";
 
 function ArrayState() {
-    const [task, setTask] = useState("");
-    const [tasks, setTasks] = useState([]);
-    const addTask =()=>{
-        if(task.trim() === ""){
-            return
-        }
-        setTasks(tasks.concat(task));
-        setTask("");
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+  
+
+  const addTask = () => {
+    if (task.trim() === "") {
+      return;
     }
+    setTasks(tasks.concat(task));
+    setTask("");
+  };
   return (
-   <>
-    <input 
-    onChange={(event)=>{setTask(event.target.value)}}
-    type="text" 
-    value={task}
-    />
-    <button onClick={addTask}>Add new task</button>
-    <ul>
-        {
-            tasks.map((item,index) =>{
-                <li key={index}>{item}</li>
-            })
-        }
-    </ul>
- </>
+    <>
+      <input
+        onChange={(event) => {
+          setTask(event.target.value);
+        }}
+        type="text"
+        value={task}
+      />
+      <button onClick={addTask}>Add new task</button>
+      <ul>
+        {tasks.map((item, index) => {
+            return <li key={index}>{item}</li>;
+        })}
+      </ul>
+    </>
   );
 }
 
-export default ArrayState
+export default ArrayState;

@@ -5,7 +5,7 @@ function Header() {
   return (
     <>
       <header>
-        <ul>
+        <ul className="headerList">
           <li>
             <a href="#">Home</a>
           </li>
